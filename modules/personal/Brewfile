@@ -5,6 +5,7 @@ cask "discord"
 cask "droppy"
 cask "google-chrome"
 cask "localsend"
+cask "macshot"
 cask "microsoft-excel"
 cask "microsoft-word"
 cask "obsidian"
@@ -23,3 +24,6 @@ mas "Home Assistant", id: 1099568401
 mas "Magnet", id: 441258766
 mas "Paste", id: 967805235
 mas "TestFlight", id: 899247664
+mas "Web PKI Extension", id: 1621952298
+
+# scripts/apps.sh installs Lacuna Web PKI and agentes.chat from their publishers.

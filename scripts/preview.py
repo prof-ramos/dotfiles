@@ -19,6 +19,8 @@ def build_plan(repo,home,stages,modules,prefs=None,handlers=None):
  plan={'repo':str(repo),'home':str(home),'stages':stages,'modules':modules,'apps':[],'links':[],'preferences':[],'icons':[],'handlers':[],'notes':[]}
  if 'apps' in stages:
   plan['apps']=[str(repo/'Brewfile')]+[str(repo/'modules'/name/'Brewfile') for name in modules]
+  if 'personal' in modules:
+   plan['notes'].append('Instaladores do módulo personal: Lacuna Web PKI nativo e agentes.chat, se ausentes.')
  if 'shell' in stages:
   plan['links']=[{k:i[k] for k in ['package','source','target','action']} for i in plan_links(repo,home)]
  if 'macos' in stages:
