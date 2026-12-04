@@ -11,6 +11,7 @@ Nenhum módulo é instalado por padrão. Todos preservam os apps já existentes 
 - `cask "droppy"`
 - `cask "google-chrome"`
 - `cask "localsend"`
+- `cask "macshot"`
 - `cask "microsoft-excel"`
 - `cask "microsoft-word"`
 - `cask "obsidian"`
@@ -29,9 +30,36 @@ Nenhum módulo é instalado por padrão. Todos preservam os apps já existentes 
 - `mas "Magnet", id: 441258766`
 - `mas "Paste", id: 967805235`
 - `mas "TestFlight", id: 899247664`
+- `mas "Web PKI Extension", id: 1621952298` (Safari)
+
+Use o bootstrap para instalar o módulo completo. Depois do Homebrew Bundle,
+o bootstrap baixa o Web PKI nativo da Lacuna e o app de desktop do agentes.chat
+se estiverem ausentes. Os dois instaladores vêm dos respectivos fornecedores
+e têm o SHA-256 verificado.
+
+```sh
+./bootstrap.sh --stage apps --module personal --dry-run
+./bootstrap.sh --stage apps --module personal
+```
+
+Entre na Mac App Store antes de instalar os apps de lá. Se a etapa falhar,
+corrija o erro e execute o mesmo comando para retomar.
+
+O instalador nativo do Web PKI requer autorização de administrador. No Safari,
+ative a extensão instalada pela Mac App Store. No Chrome, Firefox ou Edge,
+abra a página da Lacuna no navegador e instale a extensão correspondente.
+[Instalação da Lacuna](https://get.webpkiplugin.com/)
+
+Abra o agentes.chat na pasta Aplicativos para entrar no seu workspace.
+O macOS pode pedir aprovação na primeira abertura. [Versão de desktop](https://github.com/agentes-chat/agentes-chat/releases/tag/desktop-v0.9.5)
 
 ## development
 
+- `tap "anomalyco/tap", trusted: true`
+- `tap "can1357/tap", trusted: true`
+- `tap "kenn-io/tap"`
+- `tap "f/mcptools"`
+- `tap "steipete/tap"`
 - `brew "node"`
 - `brew "agent-browser"`
 - `brew "ast-grep"`
@@ -104,6 +132,9 @@ Nenhum módulo é instalado por padrão. Todos preservam os apps já existentes 
 
 ## cloud
 
+- `tap "hashicorp/tap"`
+- `tap "supabase/tap"`
+- `tap "tursodatabase/tap"`
 - `brew "googleworkspace-cli"`
 - `brew "neonctl"`
 - `brew "oci-cli"`
@@ -128,8 +159,6 @@ Nenhum módulo é instalado por padrão. Todos preservam os apps já existentes 
 - `brew "tesseract"`
 - `brew "yt-dlp"`
 - `npm "pake-cli"`
-
-Telegram: somente cask. A etapa personal inclui mas e exige sessão App Store; falhas interrompem a etapa e permitem retomada.
 
 ## Sublime Text
 
