@@ -43,7 +43,9 @@ e têm o SHA-256 verificado.
 ```
 
 Entre na Mac App Store antes de instalar os apps de lá. Se a etapa falhar,
-corrija o erro e execute o mesmo comando para retomar.
+corrija o erro e execute o mesmo comando para retomar. Se encontrar um app
+incompleto, o bootstrap preserva a pasta e interrompe a instalação. Repare o
+app ou mova a pasta indicada para um backup antes de repetir.
 
 O instalador nativo do Web PKI requer autorização de administrador. No Safari,
 ative a extensão instalada pela Mac App Store. No Chrome, Firefox ou Edge,

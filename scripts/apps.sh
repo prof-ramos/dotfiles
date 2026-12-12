@@ -11,8 +11,20 @@ fetch_verified_app() {
  fi
 }
 
+# Only absent bundles may be installed. Preserve partial installs for recovery.
+app_installed() {
+ local bundle=$1 executable
+ [[ -e $bundle || -L $bundle ]] || return 1
+ if executable=$(/usr/bin/plutil -extract CFBundleExecutable raw -o - "$bundle/Contents/Info.plist" 2>/dev/null) &&
+    [[ -n $executable && $executable != */* && -f "$bundle/Contents/MacOS/$executable" && -x "$bundle/Contents/MacOS/$executable" ]]; then
+  return 0
+ fi
+ print -u2 "Instalação incompleta em $bundle. Repare o app ou mova-o para backup antes de repetir."
+ exit 1
+}
+
 install_lacuna_web_pki() (
- if [[ -d /Applications/WebPKI.app ]]; then
+ if app_installed /Applications/WebPKI.app; then
   print 'Web PKI nativo já instalado.'
   return 0
  fi
@@ -28,11 +40,11 @@ install_lacuna_web_pki() (
  trap 'rm -rf -- "$work"' EXIT
  fetch_verified_app "https://get.webpkiplugin.com/Downloads/2.17.0/$endpoint" "$checksum" "$work/WebPKI.pkg" || return 1
  sudo /usr/sbin/installer -pkg "$work/WebPKI.pkg" -target / || return 1
- [[ -d /Applications/WebPKI.app ]] || return 1
+ app_installed /Applications/WebPKI.app || return 1
 )
 
 install_agentes_chat() (
- if [[ -d /Applications/agentes.chat.app || -d "$HOME/Applications/agentes.chat.app" ]]; then
+ if app_installed /Applications/agentes.chat.app || app_installed "$HOME/Applications/agentes.chat.app"; then
   print 'agentes.chat já instalado.'
   return 0
  fi
@@ -51,9 +63,10 @@ install_agentes_chat() (
  mounted=1
  staging=$(mktemp -d /Applications/.dotfiles-agentes.XXXXXXXX) || return 1
  ditto "$work/mount/agentes.chat.app" "$staging/agentes.chat.app" || return 1
+ app_installed "$staging/agentes.chat.app" || return 1
  xattr -w com.apple.quarantine "0081;$(printf '%x' "$(date +%s)");dotfiles;" "$staging/agentes.chat.app" || return 1
  mv -n "$staging/agentes.chat.app" /Applications/ || return 1
- [[ -d /Applications/agentes.chat.app ]] || return 1
+ app_installed /Applications/agentes.chat.app || return 1
 )
 
 if ! xcode-select -p >/dev/null 2>&1; then
