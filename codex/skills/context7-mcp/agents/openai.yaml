@@ -1,0 +1,5 @@
+interface:
+  display_name: "Context7 MCP"
+  short_description: "Consultar a documentação pelo MCP quando solicitado"
+policy:
+  allow_implicit_invocation: false
