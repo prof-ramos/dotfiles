@@ -1,8 +1,20 @@
+import json
+import subprocess
 import tomllib
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "codex"
+
+
+def parse_yaml(text):
+    # Use the YAML parser bundled with macOS, without pip dependencies.
+    result = subprocess.run(
+        ["/usr/bin/ruby", "-ryaml", "-rjson", "-e",
+         "puts JSON.generate(YAML.safe_load(STDIN.read))"],
+        input=text, text=True, capture_output=True, check=True,
+    )
+    return json.loads(result.stdout)
 
 
 class CodexTemplates(unittest.TestCase):
@@ -35,6 +47,9 @@ class CodexTemplates(unittest.TestCase):
 
     def test_explicit_mcp(self):
         skill = ROOT / "skills" / "context7-mcp"
-        self.assertIn("name: context7-mcp", (skill / "SKILL.md").read_text())
-        self.assertIn("allow_implicit_invocation: false",
-                      (skill / "agents/openai.yaml").read_text())
+        opening, metadata, body = (skill / "SKILL.md").read_text().split("---", 2)
+        self.assertEqual(opening, "")
+        self.assertTrue(body.strip())
+        self.assertEqual(parse_yaml(metadata)["name"], "context7-mcp")
+        config = parse_yaml((skill / "agents/openai.yaml").read_text())
+        self.assertIs(config["policy"]["allow_implicit_invocation"], False)
