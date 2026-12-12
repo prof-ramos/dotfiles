@@ -59,3 +59,5 @@ Instalação de skills com dependências: veja [fluxo de agentes](docs/agents/wo
 Validação de arquivos em home temporário: [procedimento e limites](docs/research/isolated-links-validation.md).
 
 Preparação do 1Password, SSH e acesso ao repositório privado de infraestrutura: [infra](docs/infra.md).
+
+[Configuração pessoal do Codex e papéis dos agentes](codex/README.md).
